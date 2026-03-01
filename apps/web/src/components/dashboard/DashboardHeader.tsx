@@ -1,0 +1,59 @@
+import { Link } from "react-router-dom";
+import { MessageCircle } from "lucide-react";
+import { Button } from "@shift-connect/ui/components/button";
+import { useTranslation } from "react-i18next";
+import { NotificationCenter } from "@/components/notifications/NotificationCenter";
+import { UserProfileMenu } from "@/components/layout/UserProfileMenu";
+import syndeoCarelogo from "@/assets/syndeocare-logo.png";
+
+interface DashboardHeaderProps {
+  type: "professional" | "clinic" | "admin";
+  onSignOut: () => void;
+  avatarUrl?: string | null;
+  name?: string;
+  verificationStatus?: "pending" | "verified" | "rejected" | null;
+}
+
+const DashboardHeader = ({ type, onSignOut, avatarUrl, name, verificationStatus }: DashboardHeaderProps) => {
+  const { t } = useTranslation();
+
+  return (
+    <header className="bg-card/95 backdrop-blur-xl border-b border-border/50 sticky top-0 z-50 safe-area-inset">
+      <div className="container mx-auto px-3 sm:px-4">
+        <div className="flex items-center justify-between h-14 sm:h-16">
+          {/* Logo - smaller on mobile */}
+          <Link to="/" className="flex items-center gap-2 min-h-[44px] shrink-0">
+            <img 
+              src={syndeoCarelogo} 
+              alt="SyndeoCare" 
+              className="h-8 sm:h-10 w-auto object-contain"
+            />
+          </Link>
+
+          {/* Right side actions - compact on mobile */}
+          <div className="flex items-center gap-0.5 sm:gap-1">
+            {/* Messages - icon only */}
+            <Link to="/messages">
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="h-10 w-10 sm:h-10 sm:w-10 rounded-xl"
+                aria-label={t("chat.messages")}
+              >
+                <MessageCircle className="h-5 w-5" />
+              </Button>
+            </Link>
+
+            {/* Notifications */}
+            <NotificationCenter />
+
+            {/* User Profile Menu - handles settings, profile, logout */}
+            <UserProfileMenu />
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default DashboardHeader;
