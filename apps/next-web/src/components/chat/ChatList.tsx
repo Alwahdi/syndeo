@@ -48,13 +48,21 @@ export const ChatList = ({ selectedConversation, onSelectConversation, userType,
       if (error) { console.error(error); setLoading(false); return; }
 
       const enriched = await Promise.all(
-        (convData || []).map(async (conv) => {
+        (convData || []).map(async (conv: any) => {
           const { data: professional } = await supabase.from("profiles").select("id, full_name, avatar_url").eq("id", conv.professional_id).single();
           const { data: clinic } = await supabase.from("clinics").select("id, name, logo_url").eq("id", conv.clinic_id).single();
           const { count: unreadCount } = await supabase.from("messages").select("*", { count: "exact", head: true }).eq("conversation_id", conv.id).eq("is_read", false).neq("sender_type", userType);
           const { data: lastMsg } = await supabase.from("messages").select("content, file_type").eq("conversation_id", conv.id).order("created_at", { ascending: false }).limit(1).single();
 
-          return { ...conv, professional, clinic, unread_count: unreadCount || 0, last_message: lastMsg?.content, last_file_type: lastMsg?.file_type };
+          return {
+            ...conv,
+            professional,
+            clinic,
+            unread_count: unreadCount || 0,
+            last_message: lastMsg?.content,
+            last_file_type: lastMsg?.file_type,
+            last_message_at: conv.last_message_at || new Date().toISOString()
+          };
         })
       );
       setConversations(enriched);
@@ -109,9 +117,8 @@ export const ChatList = ({ selectedConversation, onSelectConversation, userType,
             <button
               key={conv.id}
               onClick={() => onSelectConversation(conv.id)}
-              className={`w-full flex items-center gap-3 p-3 rounded-lg transition-colors text-start min-h-[64px] ${
-                selectedConversation === conv.id ? "bg-primary/10 border border-primary/20" : "hover:bg-secondary/50"
-              }`}
+              className={`w-full flex items-center gap-3 p-3 rounded-lg transition-colors text-start min-h-[64px] ${selectedConversation === conv.id ? "bg-primary/10 border border-primary/20" : "hover:bg-secondary/50"
+                }`}
               dir={isRTL ? "rtl" : "ltr"}
             >
               <div className="relative">

@@ -120,7 +120,10 @@ export const ChatMessages = ({ conversationId, userType, profileId, onBack }: Ch
     const fetchMessages = async () => {
       const { data, error } = await supabase.from("messages").select("*").eq("conversation_id", conversationId).order("created_at", { ascending: true });
       if (error) return;
-      setMessages(data || []);
+      setMessages((data || []).map((m: any) => ({
+        ...m,
+        is_read: !!m.is_read
+      })));
       setLoading(false);
       await supabase.from("messages").update({ is_read: true }).eq("conversation_id", conversationId).neq("sender_type", userType).eq("is_read", false);
       scrollToBottom("auto");
@@ -132,14 +135,20 @@ export const ChatMessages = ({ conversationId, userType, profileId, onBack }: Ch
     const channel = supabase
       .channel(`messages-${conversationId}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `conversation_id=eq.${conversationId}` }, (payload) => {
-        const newMsg = payload.new as Message;
+        const newMsg = {
+          ...payload.new as Message,
+          is_read: !!(payload.new as any).is_read
+        };
         setMessages(prev => [...prev, newMsg]);
         setOtherTyping(false);
         if (newMsg.sender_type !== userType) supabase.from("messages").update({ is_read: true }).eq("id", newMsg.id);
         scrollToBottom();
       })
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "messages", filter: `conversation_id=eq.${conversationId}` }, (payload) => {
-        const updated = payload.new as Message;
+        const updated = {
+          ...payload.new as Message,
+          is_read: !!(payload.new as any).is_read
+        };
         setMessages(prev => prev.map(m => m.id === updated.id ? updated : m));
       })
       .on("postgres_changes", { event: "DELETE", schema: "public", table: "messages", filter: `conversation_id=eq.${conversationId}` }, (payload) => {
@@ -340,7 +349,7 @@ export const ChatMessages = ({ conversationId, userType, profileId, onBack }: Ch
 
                   <div className={`flex ${isOwn ? "justify-end" : "justify-start"} group`}>
                     <div className={`max-w-[85%] md:max-w-[70%] rounded-2xl px-4 py-2.5 relative ${isOwn ? "bg-primary text-primary-foreground rounded-br-md" : "bg-secondary text-secondary-foreground rounded-bl-md"}`}>
-                      
+
                       {/* Delete button for own messages */}
                       {isOwn && (
                         <button

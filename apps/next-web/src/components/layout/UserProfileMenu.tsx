@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
 import { useProfile } from "@/hooks/useProfile";
@@ -30,7 +31,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 
 export const UserProfileMenu = () => {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
+  const router = useRouter();
   const { user, userRole, signOut } = useAuth();
   const { theme, setTheme } = useTheme();
   const { displayName: profileName, avatarUrl: profileAvatar, verificationStatus } = useProfile();
@@ -42,7 +43,7 @@ export const UserProfileMenu = () => {
   const avatarUrl = profileAvatar;
   const initials = displayName
     .split(" ")
-    .map((n) => n[0])
+    .map((n: string) => n[0])
     .join("")
     .toUpperCase()
     .slice(0, 2);
@@ -64,7 +65,7 @@ export const UserProfileMenu = () => {
   const handleSignOut = async () => {
     setOpen(false);
     await signOut();
-    navigate("/");
+    router.push("/");
   };
 
   const toggleTheme = () => {
@@ -79,8 +80,8 @@ export const UserProfileMenu = () => {
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
-        <Button 
-          variant="ghost" 
+        <Button
+          variant="ghost"
           className="flex items-center gap-1.5 px-1.5 sm:px-2 h-10 rounded-xl hover:bg-secondary/80"
         >
           <div className="relative">
@@ -99,9 +100,9 @@ export const UserProfileMenu = () => {
           <ChevronDown className="h-4 w-4 text-muted-foreground hidden sm:block" />
         </Button>
       </DropdownMenuTrigger>
-      
-      <DropdownMenuContent 
-        align="end" 
+
+      <DropdownMenuContent
+        align="end"
         className="w-64 sm:w-72 p-2"
         sideOffset={8}
       >
@@ -128,40 +129,40 @@ export const UserProfileMenu = () => {
             </div>
           </div>
         </DropdownMenuLabel>
-        
+
         {/* Navigation Items */}
         <DropdownMenuItem asChild className="h-11 rounded-lg cursor-pointer">
-          <Link to={getDashboardLink()} className="flex items-center gap-3">
+          <Link href={getDashboardLink()} className="flex items-center gap-3">
             <LayoutDashboard className="h-4 w-4 text-muted-foreground" />
             <span>{t("nav.dashboard")}</span>
           </Link>
         </DropdownMenuItem>
-        
+
         <DropdownMenuItem asChild className="h-11 rounded-lg cursor-pointer">
-          <Link to={getProfileLink()} className="flex items-center gap-3">
+          <Link href={getProfileLink()} className="flex items-center gap-3">
             <ProfileIcon className="h-4 w-4 text-muted-foreground" />
             <span>{t("nav.profile")}</span>
           </Link>
         </DropdownMenuItem>
-        
+
         <DropdownMenuItem asChild className="h-11 rounded-lg cursor-pointer">
-          <Link to="/settings" className="flex items-center gap-3">
+          <Link href="/settings" className="flex items-center gap-3">
             <Settings className="h-4 w-4 text-muted-foreground" />
             <span>{t("nav.settings")}</span>
           </Link>
         </DropdownMenuItem>
-        
+
         {(userRole === "admin" || userRole === "super_admin") && (
           <DropdownMenuItem asChild className="h-11 rounded-lg cursor-pointer">
-            <Link to="/admin" className="flex items-center gap-3">
+            <Link href="/admin" className="flex items-center gap-3">
               <Shield className="h-4 w-4 text-muted-foreground" />
               <span>{t("nav.adminPanel")}</span>
             </Link>
           </DropdownMenuItem>
         )}
-        
+
         <DropdownMenuSeparator className="my-2" />
-        
+
         {/* Quick Actions */}
         <div className="flex items-center gap-2 px-2 py-1">
           <Button
@@ -187,9 +188,9 @@ export const UserProfileMenu = () => {
             {i18n.language === "ar" ? "English" : "العربية"}
           </Button>
         </div>
-        
+
         <DropdownMenuSeparator className="my-2" />
-        
+
         {/* Logout */}
         <DropdownMenuItem
           className="h-11 rounded-lg cursor-pointer text-destructive focus:text-destructive focus:bg-destructive/10"

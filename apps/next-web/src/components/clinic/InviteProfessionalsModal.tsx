@@ -59,7 +59,7 @@ const InviteProfessionalsModal = ({
       .from("shift_invitations")
       .select("professional_id")
       .eq("shift_id", shiftId);
-    
+
     if (data) {
       setInvitedIds(new Set(data.map((inv: any) => inv.professional_id)));
     }
@@ -77,7 +77,10 @@ const InviteProfessionalsModal = ({
         .limit(50);
 
       if (error) throw error;
-      setProfessionals(data || []);
+      setProfessionals((data || []).map((pro: any) => ({
+        ...pro,
+        verification_status: pro.verification_status || 'pending'
+      })));
     } catch (error) {
       console.error("Error fetching professionals:", error);
     } finally {

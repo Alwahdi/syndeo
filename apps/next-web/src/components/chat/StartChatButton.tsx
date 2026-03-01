@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@shift-connect/ui/components/button";
 import { MessageCircle, Loader2 } from "lucide-react";
@@ -26,7 +26,7 @@ export const StartChatButton = ({
   className,
 }: StartChatButtonProps) => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const router = useRouter();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
 
@@ -67,7 +67,7 @@ export const StartChatButton = ({
       }
 
       // Navigate to messages page with conversation ID
-      navigate(`/messages?conversation=${conversationId}`);
+      router.push(`/messages?conversation=${conversationId}`);
     } catch (error: any) {
       console.error("Error starting chat:", error);
       toast({

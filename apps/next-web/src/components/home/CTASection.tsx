@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@shift-connect/ui/components/button";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, Sparkles, CheckCircle2, Users, Shield } from "lucide-react";
@@ -17,7 +17,7 @@ const CTASection = forwardRef<HTMLElement>((_, ref) => {
   ];
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       aria-label="Call to action"
       className="py-12 md:py-20 lg:py-24 bg-background"
@@ -31,36 +31,36 @@ const CTASection = forwardRef<HTMLElement>((_, ref) => {
         >
           {/* Animated background decoration */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <motion.div 
-              animate={{ 
+            <motion.div
+              animate={{
                 scale: [1, 1.2, 1],
                 rotate: [0, 5, 0]
               }}
               transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -top-32 -end-32 w-72 md:w-96 h-72 md:h-96 bg-accent/25 rounded-full blur-[100px]" 
+              className="absolute -top-32 -end-32 w-72 md:w-96 h-72 md:h-96 bg-accent/25 rounded-full blur-[100px]"
             />
-            <motion.div 
-              animate={{ 
+            <motion.div
+              animate={{
                 scale: [1, 1.3, 1],
                 rotate: [0, -5, 0]
               }}
               transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-              className="absolute -bottom-32 -start-32 w-80 md:w-[28rem] h-80 md:h-[28rem] bg-sky/20 rounded-full blur-[120px]" 
+              className="absolute -bottom-32 -start-32 w-80 md:w-[28rem] h-80 md:h-[28rem] bg-sky/20 rounded-full blur-[120px]"
             />
             <div className="absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-primary/8 rounded-full blur-[150px]" />
-            
+
             {/* Floating particles */}
             {[...Array(5)].map((_, i) => (
               <motion.div
                 key={i}
-                animate={{ 
+                animate={{
                   y: [-20, 20, -20],
                   x: [-10, 10, -10],
                   opacity: [0.3, 0.6, 0.3]
                 }}
-                transition={{ 
-                  duration: 5 + i * 2, 
-                  repeat: Infinity, 
+                transition={{
+                  duration: 5 + i * 2,
+                  repeat: Infinity,
                   ease: "easeInOut",
                   delay: i * 0.5
                 }}
@@ -89,9 +89,9 @@ const CTASection = forwardRef<HTMLElement>((_, ref) => {
               </motion.div>
               <span className="text-sm font-semibold">{t("common.getStarted")}</span>
             </motion.div>
-            
+
             {/* Heading with animated gradient */}
-            <motion.h2 
+            <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.3 }}
@@ -99,8 +99,8 @@ const CTASection = forwardRef<HTMLElement>((_, ref) => {
             >
               {t("home.cta.title")}
             </motion.h2>
-            
-            <motion.p 
+
+            <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.4 }}
@@ -129,17 +129,17 @@ const CTASection = forwardRef<HTMLElement>((_, ref) => {
                 </motion.div>
               ))}
             </motion.div>
-            
+
             {/* CTA Buttons */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.7 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
-              <Link to="/auth?mode=signup" className="w-full sm:w-auto group">
-                <Button 
-                  size="xl" 
+              <Link href="/auth?mode=signup" className="w-full sm:w-auto group">
+                <Button
+                  size="xl"
                   variant="accent"
                   className="w-full sm:w-auto shadow-2xl hover:shadow-glow-teal transition-all duration-300 min-w-[220px] border border-white/20 group-hover:scale-[1.02]"
                 >
@@ -147,9 +147,9 @@ const CTASection = forwardRef<HTMLElement>((_, ref) => {
                   <ArrowRight className="w-5 h-5 ms-2 rtl-flip group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
-              <Link to="/about" className="w-full sm:w-auto group">
-                <Button 
-                  size="xl" 
+              <Link href="/about" className="w-full sm:w-auto group">
+                <Button
+                  size="xl"
                   variant="outline"
                   className="w-full sm:w-auto border-2 border-white/40 text-white hover:bg-white hover:text-primary bg-white/10 backdrop-blur-md transition-all duration-300 min-w-[220px] group-hover:scale-[1.02]"
                 >

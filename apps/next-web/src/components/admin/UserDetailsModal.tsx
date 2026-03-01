@@ -2,13 +2,13 @@ import { useState, useEffect } from "react";
 import { Button } from "@shift-connect/ui/components/button";
 import { Badge } from "@shift-connect/ui/components/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@shift-connect/ui/components/dialog";
-import { 
-  CheckCircle2, 
-  XCircle, 
-  User, 
-  Building2, 
-  Mail, 
-  Phone, 
+import {
+  CheckCircle2,
+  XCircle,
+  User,
+  Building2,
+  Mail,
+  Phone,
   MapPin,
   Calendar,
   FileText,
@@ -75,7 +75,12 @@ const UserDetailsModal = ({ type, user, onClose, onVerify }: UserDetailsModalPro
         .eq("user_id", user.user_id)
         .order("created_at", { ascending: false });
 
-      if (data) setDocuments(data);
+      if (data) {
+        setDocuments(data.map((d: any) => ({
+          ...d,
+          status: d.status || 'pending'
+        })));
+      }
       setIsLoading(false);
     };
 
@@ -119,13 +124,12 @@ const UserDetailsModal = ({ type, user, onClose, onVerify }: UserDetailsModalPro
 
         <div className="space-y-6">
           {/* Status Banner */}
-          <div className={`p-4 rounded-lg ${
-            user.verification_status === "verified" 
-              ? "bg-success/10 border border-success/20" 
+          <div className={`p-4 rounded-lg ${user.verification_status === "verified"
+              ? "bg-success/10 border border-success/20"
               : user.verification_status === "rejected"
-              ? "bg-destructive/10 border border-destructive/20"
-              : "bg-warning/10 border border-warning/20"
-          }`}>
+                ? "bg-destructive/10 border border-destructive/20"
+                : "bg-warning/10 border border-warning/20"
+            }`}>
             <div className="flex items-center justify-between">
               <span className="font-medium">Verification Status</span>
               {getStatusBadge(user.verification_status)}

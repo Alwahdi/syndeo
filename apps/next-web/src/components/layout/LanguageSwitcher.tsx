@@ -15,7 +15,7 @@ const LanguageSwitcher = React.forwardRef<HTMLButtonElement | HTMLDivElement, La
     if (variant === "icon") {
       return (
         <Button
-          ref={ref as React.Ref<HTMLButtonElement>}
+          ref={ref as any}
           variant="ghost"
           size="icon"
           onClick={toggleLanguage}
@@ -30,7 +30,7 @@ const LanguageSwitcher = React.forwardRef<HTMLButtonElement | HTMLDivElement, La
     if (variant === "text") {
       return (
         <button
-          ref={ref as React.Ref<HTMLButtonElement>}
+          ref={ref as any}
           onClick={toggleLanguage}
           className={`text-sm font-medium text-muted-foreground hover:text-foreground transition-colors ${className}`}
         >
@@ -41,7 +41,7 @@ const LanguageSwitcher = React.forwardRef<HTMLButtonElement | HTMLDivElement, La
 
     return (
       <Button
-        ref={ref as React.Ref<HTMLButtonElement>}
+        ref={ref as any}
         variant="outline"
         size="sm"
         onClick={toggleLanguage}

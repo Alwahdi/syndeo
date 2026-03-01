@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@shift-connect/ui/components/button";
 import { useTranslation } from "react-i18next";
@@ -22,10 +22,10 @@ const DashboardHeader = ({ type, onSignOut, avatarUrl, name, verificationStatus 
       <div className="container mx-auto px-3 sm:px-4">
         <div className="flex items-center justify-between h-14 sm:h-16">
           {/* Logo - smaller on mobile */}
-          <Link to="/" className="flex items-center gap-2 min-h-[44px] shrink-0">
-            <img 
-              src={syndeoCarelogo} 
-              alt="SyndeoCare" 
+          <Link href="/" className="flex items-center gap-2 min-h-[44px] shrink-0">
+            <img
+              src={syndeoCarelogo.src}
+              alt="SyndeoCare"
               className="h-8 sm:h-10 w-auto object-contain"
             />
           </Link>
@@ -33,10 +33,10 @@ const DashboardHeader = ({ type, onSignOut, avatarUrl, name, verificationStatus 
           {/* Right side actions - compact on mobile */}
           <div className="flex items-center gap-0.5 sm:gap-1">
             {/* Messages - icon only */}
-            <Link to="/messages">
-              <Button 
-                variant="ghost" 
-                size="icon" 
+            <Link href="/messages">
+              <Button
+                variant="ghost"
+                size="icon"
                 className="h-10 w-10 sm:h-10 sm:w-10 rounded-xl"
                 aria-label={t("chat.messages")}
               >

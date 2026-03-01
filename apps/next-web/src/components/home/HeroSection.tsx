@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@shift-connect/ui/components/button";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, CheckCircle2, Users, Building2, Star, Play, Shield, Zap } from "lucide-react";
@@ -9,38 +9,38 @@ import { forwardRef, useRef } from "react";
 const HeroSection = forwardRef<HTMLElement>((_, ref) => {
   const { t } = useTranslation();
   const sectionRef = useRef<HTMLDivElement>(null);
-  
+
   // Parallax scroll effect
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"]
   });
-  
+
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
   // Stats using centralized configuration
   const stats = [
-    { 
-      value: PLATFORM_STATS.professionals.value, 
+    {
+      value: PLATFORM_STATS.professionals.value,
       label: t("stats.professionals"),
       icon: Users,
       color: "text-accent"
     },
-    { 
-      value: PLATFORM_STATS.facilities.value, 
+    {
+      value: PLATFORM_STATS.facilities.value,
       label: t("stats.facilities"),
       icon: Building2,
       color: "text-primary"
     },
-    { 
-      value: PLATFORM_STATS.completedShifts.value, 
+    {
+      value: PLATFORM_STATS.completedShifts.value,
       label: t("stats.completedShifts"),
       icon: Zap,
       color: "text-sky"
     },
-    { 
-      value: PLATFORM_STATS.averageRating.value, 
+    {
+      value: PLATFORM_STATS.averageRating.value,
       label: t("stats.avgRating"),
       icon: Star,
       color: "text-accent"
@@ -57,7 +57,7 @@ const HeroSection = forwardRef<HTMLElement>((_, ref) => {
   };
 
   return (
-    <section 
+    <section
       ref={sectionRef}
       aria-label="Hero"
       className="relative pt-24 pb-16 md:pt-32 md:pb-24 lg:pt-40 lg:pb-32 gradient-hero overflow-hidden min-h-[85vh] md:min-h-[90vh] flex items-center"
@@ -72,39 +72,39 @@ const HeroSection = forwardRef<HTMLElement>((_, ref) => {
       </div>
 
       {/* Background decoration - Brand Purple & Teal with Parallax */}
-      <motion.div 
+      <motion.div
         style={{ y, opacity }}
         className="absolute inset-0 overflow-hidden pointer-events-none"
       >
         {/* Teal accent glow - top right */}
-        <motion.div 
+        <motion.div
           animate={{ scale: [1, 1.1, 1], opacity: [0.2, 0.3, 0.2] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-10 end-0 w-64 md:w-96 h-64 md:h-96 bg-accent/20 rounded-full blur-[100px]" 
+          className="absolute top-10 end-0 w-64 md:w-96 h-64 md:h-96 bg-accent/20 rounded-full blur-[100px]"
         />
         {/* Purple primary glow - bottom left */}
-        <motion.div 
+        <motion.div
           animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.25, 0.15] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute bottom-10 start-0 w-72 md:w-[30rem] h-72 md:h-[30rem] bg-primary/15 rounded-full blur-[120px]" 
+          className="absolute bottom-10 start-0 w-72 md:w-[30rem] h-72 md:h-[30rem] bg-primary/15 rounded-full blur-[120px]"
         />
         {/* Center blend glow */}
         <div className="absolute top-1/3 start-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gradient-to-br from-primary/10 via-accent/8 to-transparent rounded-full blur-3xl" />
-        
+
         {/* Floating orbs with framer-motion */}
-        <motion.div 
+        <motion.div
           animate={floatingAnimation}
-          className="absolute top-1/4 start-1/4 w-32 h-32 bg-accent/10 rounded-full blur-2xl" 
+          className="absolute top-1/4 start-1/4 w-32 h-32 bg-accent/10 rounded-full blur-2xl"
         />
-        <motion.div 
+        <motion.div
           animate={floatingAnimation}
           transition={{ delay: 2 }}
-          className="absolute bottom-1/3 end-1/4 w-24 h-24 bg-primary/10 rounded-full blur-2xl" 
+          className="absolute bottom-1/3 end-1/4 w-24 h-24 bg-primary/10 rounded-full blur-2xl"
         />
-        <motion.div 
+        <motion.div
           animate={floatingAnimation}
           transition={{ delay: 4 }}
-          className="absolute top-1/2 end-1/3 w-16 h-16 bg-sky/15 rounded-full blur-xl" 
+          className="absolute top-1/2 end-1/3 w-16 h-16 bg-sky/15 rounded-full blur-xl"
         />
       </motion.div>
 
@@ -117,7 +117,7 @@ const HeroSection = forwardRef<HTMLElement>((_, ref) => {
             transition={{ duration: 0.6 }}
             className="mb-10"
           >
-            <motion.span 
+            <motion.span
               whileHover={{ scale: 1.05 }}
               className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/10 backdrop-blur-xl text-white text-sm font-medium border border-white/25 shadow-2xl cursor-default"
             >
@@ -145,7 +145,7 @@ const HeroSection = forwardRef<HTMLElement>((_, ref) => {
                 {t("home.hero.title").split(",")[1] || "Simplified"}
               </span>
               {/* Underline decoration */}
-              <motion.span 
+              <motion.span
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.8, delay: 0.8 }}
@@ -171,10 +171,10 @@ const HeroSection = forwardRef<HTMLElement>((_, ref) => {
             transition={{ duration: 0.6, delay: 0.35 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 md:mb-20 px-4"
           >
-            <Link to="/auth?mode=signup&role=professional" className="w-full sm:w-auto group">
-              <Button 
-                variant="accent" 
-                size="xl" 
+            <Link href="/auth?mode=signup&role=professional" className="w-full sm:w-auto group">
+              <Button
+                variant="accent"
+                size="xl"
                 className="w-full sm:w-auto shadow-2xl hover:shadow-glow-teal transition-all duration-300 min-w-[220px] border border-white/20 group-hover:scale-[1.02]"
               >
                 <Users className="w-5 h-5 me-2 group-hover:scale-110 transition-transform" />
@@ -182,10 +182,10 @@ const HeroSection = forwardRef<HTMLElement>((_, ref) => {
                 <ArrowRight className="w-5 h-5 ms-2 rtl-flip group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>
-            <Link to="/auth?mode=signup&role=clinic" className="w-full sm:w-auto group">
-              <Button 
-                variant="outline" 
-                size="xl" 
+            <Link href="/auth?mode=signup&role=clinic" className="w-full sm:w-auto group">
+              <Button
+                variant="outline"
+                size="xl"
                 className="w-full sm:w-auto border-2 border-white/40 text-white hover:bg-white hover:text-primary bg-white/10 backdrop-blur-md transition-all duration-300 min-w-[220px] group-hover:scale-[1.02]"
               >
                 <Building2 className="w-5 h-5 me-2 group-hover:scale-110 transition-transform" />
@@ -202,8 +202,8 @@ const HeroSection = forwardRef<HTMLElement>((_, ref) => {
             className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-3xl mx-auto bg-white/10 backdrop-blur-2xl rounded-2xl md:rounded-3xl p-6 md:p-8 border border-white/20 shadow-2xl"
           >
             {stats.map((stat, index) => (
-              <motion.div 
-                key={stat.label} 
+              <motion.div
+                key={stat.label}
                 className="text-center py-2 group cursor-default"
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}

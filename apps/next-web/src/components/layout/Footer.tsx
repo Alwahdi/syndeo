@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Mail, Phone, MapPin, ArrowUpRight, Heart, Shield, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SITE_CONFIG } from "@/config/constants";
@@ -27,11 +27,11 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
           {/* Brand */}
           <div className="space-y-5 sm:col-span-2 lg:col-span-1">
-            <Link to="/" className="flex items-center gap-3 group">
-              <motion.img 
+            <Link href="/" className="flex items-center gap-3 group">
+              <motion.img
                 whileHover={{ scale: 1.05 }}
-                src={syndeoCarelogo} 
-                alt="SyndeoCare Logo" 
+                src={syndeoCarelogo.src}
+                alt="SyndeoCare Logo"
                 className="h-12 w-auto object-contain transition-transform duration-300 brightness-0 invert"
               />
             </Link>
@@ -59,19 +59,19 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
             </h4>
             <ul className="space-y-4">
               <li>
-                <Link to="/for-professionals" className={linkHover}>
+                <Link href="/for-professionals" className={linkHover}>
                   {t("footer.findShifts")}
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
-                <Link to="/auth?mode=signup&role=professional" className={linkHover}>
+                <Link href="/auth?mode=signup&role=professional" className={linkHover}>
                   {t("common.signUp")}
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
-                <Link to="/resources" className={linkHover}>
+                <Link href="/resources" className={linkHover}>
                   {t("footer.resources")}
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
@@ -84,19 +84,19 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
             <h4 className="font-semibold text-white text-lg mb-5">{t("footer.forClinics")}</h4>
             <ul className="space-y-4">
               <li>
-                <Link to="/for-clinics" className={linkHover}>
+                <Link href="/for-clinics" className={linkHover}>
                   {t("footer.postShifts")}
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
-                <Link to="/auth?mode=signup&role=clinic" className={linkHover}>
+                <Link href="/auth?mode=signup&role=clinic" className={linkHover}>
                   {t("common.signUp")}
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>
               <li>
-                <Link to="/enterprise" className={linkHover}>
+                <Link href="/enterprise" className={linkHover}>
                   {t("footer.enterprise")}
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
@@ -134,16 +134,16 @@ const Footer = forwardRef<HTMLElement>((_, ref) => {
             <Heart className="w-3 h-3 text-destructive mx-1 animate-pulse" />
           </p>
           <div className="flex items-center gap-6 md:gap-8">
-            <Link to="/privacy" className="text-sm text-white/50 hover:text-accent transition-colors">
+            <Link href="/privacy" className="text-sm text-white/50 hover:text-accent transition-colors">
               {t("footer.privacy")}
             </Link>
-            <Link to="/terms" className="text-sm text-white/50 hover:text-accent transition-colors">
+            <Link href="/terms" className="text-sm text-white/50 hover:text-accent transition-colors">
               {t("footer.terms")}
             </Link>
-            <Link to="/help" className="text-sm text-white/50 hover:text-accent transition-colors">
+            <Link href="/help" className="text-sm text-white/50 hover:text-accent transition-colors">
               {t("footer.help")}
             </Link>
-            <button 
+            <button
               onClick={scrollToTop}
               className="text-sm text-white/50 hover:text-accent transition-colors flex items-center gap-1"
               aria-label="Scroll to top"

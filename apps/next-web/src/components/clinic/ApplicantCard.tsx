@@ -1,17 +1,18 @@
 import { Badge } from "@shift-connect/ui/components/badge";
 import { Button } from "@shift-connect/ui/components/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@shift-connect/ui/components/avatar";
-import { 
-  CheckCircle2, 
-  XCircle, 
-  Star, 
+import {
+  CheckCircle2,
+  XCircle,
+  Star,
   MapPin,
   Loader2,
   ExternalLink,
   MessageCircle
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { StartChatButton } from "@/components/chat/StartChatButton";
 
 interface Applicant {
@@ -39,9 +40,9 @@ interface ApplicantCardProps {
 
 const ApplicantCard = ({ applicant, clinicId, isUpdating, onAccept, onDecline }: ApplicantCardProps) => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const router = useRouter();
   const { professional } = applicant;
-  
+
   const getStatusBadge = () => {
     switch (applicant.status) {
       case "accepted":
@@ -58,14 +59,14 @@ const ApplicantCard = ({ applicant, clinicId, isUpdating, onAccept, onDecline }:
   const isPending = applicant.status === "requested";
 
   return (
-    <div 
+    <div
       className="bg-card rounded-lg border border-border p-4 hover:shadow-card transition-shadow"
       role="article"
       aria-label={`${professional.full_name} - ${applicant.status}`}
     >
       <div className="flex items-start gap-4">
         {/* Avatar */}
-        <Link to={`/professional/${professional.id}`} className="flex-shrink-0">
+        <Link href={`/professional/${professional.id}`} className="flex-shrink-0">
           <Avatar className="w-12 h-12 hover:ring-2 hover:ring-primary/50 transition-all">
             <AvatarImage src={professional.avatar_url || undefined} alt={professional.full_name} />
             <AvatarFallback className="bg-primary/10 text-primary">
@@ -76,8 +77,8 @@ const ApplicantCard = ({ applicant, clinicId, isUpdating, onAccept, onDecline }:
         {/* Info */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1 flex-wrap">
-            <Link 
-              to={`/professional/${professional.id}`}
+            <Link
+              href={`/professional/${professional.id}`}
               className="font-medium text-foreground truncate hover:text-primary transition-colors"
             >
               {professional.full_name}
@@ -88,7 +89,7 @@ const ApplicantCard = ({ applicant, clinicId, isUpdating, onAccept, onDecline }:
               asChild
               className="h-6 px-2 text-xs"
             >
-              <Link to={`/professional/${professional.id}`}>
+              <Link href={`/professional/${professional.id}`}>
                 <ExternalLink className="w-3 h-3 me-1" />
                 {t("viewProfile.viewProfile")}
               </Link>
@@ -101,7 +102,7 @@ const ApplicantCard = ({ applicant, clinicId, isUpdating, onAccept, onDecline }:
               </Badge>
             )}
           </div>
-          
+
           <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground mb-2">
             {professional.rating_avg && professional.rating_avg > 0 && (
               <span className="flex items-center gap-1">
@@ -141,7 +142,7 @@ const ApplicantCard = ({ applicant, clinicId, isUpdating, onAccept, onDecline }:
             size="icon"
             className="h-11 w-11"
           />
-          
+
           {isPending && (
             <>
               <Button

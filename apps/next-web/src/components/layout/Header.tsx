@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "@shift-connect/ui/components/button";
 import { SkipLink } from "@shift-connect/ui/components/skip-link";
 import { Menu, X, MessageCircle } from "lucide-react";
@@ -15,14 +16,14 @@ import syndeoCarelogo from "@/assets/syndeocare-logo.png";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname();
   const { t } = useTranslation();
   const { user } = useAuth();
 
   // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
-  }, [location.pathname]);
+  }, [pathname]);
 
   // Close menu on escape key
   useEffect(() => {
@@ -31,7 +32,7 @@ const Header = () => {
         setMobileMenuOpen(false);
       }
     };
-    
+
     document.addEventListener('keydown', handleEscape);
     return () => document.removeEventListener('keydown', handleEscape);
   }, [mobileMenuOpen]);
@@ -56,144 +57,142 @@ const Header = () => {
     <>
       {/* Skip Link for keyboard navigation */}
       <SkipLink />
-      
+
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-xl border-b border-border/50 safe-area-inset">
         <div className="container mx-auto px-3 sm:px-4 md:px-6">
           <div className="flex items-center justify-between h-14 sm:h-16 md:h-20">
-          {/* Logo - responsive sizing */}
-          <Link to="/" className="flex items-center gap-2 touch-manipulation group shrink-0">
-            <img 
-              src={syndeoCarelogo} 
-              alt="SyndeoCare" 
-              className="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            />
-          </Link>
+            {/* Logo - responsive sizing */}
+            <Link href="/" className="flex items-center gap-2 touch-manipulation group shrink-0">
+              <img
+                src={syndeoCarelogo.src}
+                alt="SyndeoCare"
+                className="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
-                  location.pathname === link.href
-                    ? "text-primary bg-primary/10"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                }`}
-              >
-                {t(link.labelKey)}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-2">
-            <ThemeToggle />
-            <LanguageSwitcher variant="text" />
-            {user ? (
-              <>
-                <Link to="/messages">
-                  <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl" aria-label={t("nav.messages")}>
-                    <MessageCircle className="h-5 w-5" />
-                  </Button>
-                </Link>
-                <NotificationCenter />
-                <UserProfileMenu />
-              </>
-            ) : (
-              <>
-                <Link to="/auth">
-                  <Button variant="ghost" size="default" className="font-medium">
-                    {t("common.logIn")}
-                  </Button>
-                </Link>
-                <Link to="/auth?mode=signup">
-                  <Button variant="hero" size="default" className="font-medium shadow-lg">
-                    {t("common.getStarted")}
-                  </Button>
-                </Link>
-              </>
-            )}
-          </div>
-
-          {/* Mobile Menu Button - improved touch target */}
-          <div className="flex items-center gap-1 lg:hidden">
-            {user && (
-              <>
-                <Link to="/messages">
-                  <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl" aria-label={t("nav.messages")}>
-                    <MessageCircle className="h-5 w-5" />
-                  </Button>
-                </Link>
-                <NotificationCenter />
-              </>
-            )}
-            <ThemeToggle />
-            <button
-              className="p-2.5 rounded-xl hover:bg-secondary active:bg-secondary/80 transition-colors touch-manipulation min-h-[44px] min-w-[44px] flex items-center justify-center"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="lg:hidden bg-background/98 backdrop-blur-xl border-b border-border fixed top-14 sm:top-16 left-0 right-0 z-40 max-h-[calc(100vh-3.5rem)] overflow-y-auto"
-          >
-            <div className="container mx-auto px-4 py-4 space-y-1 safe-area-inset-bottom">
+            {/* Desktop Navigation */}
+            <nav className="hidden lg:flex items-center gap-1">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
-                  to={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center px-4 py-3.5 rounded-xl text-base font-medium transition-all touch-manipulation min-h-[48px] ${
-                    location.pathname === link.href
-                      ? "text-primary bg-primary/10"
-                      : "text-muted-foreground hover:text-foreground active:bg-secondary"
-                  }`}
+                  href={link.href}
+                  className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${pathname === link.href
+                    ? "text-primary bg-primary/10"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    }`}
                 >
                   {t(link.labelKey)}
                 </Link>
               ))}
-              
-              <div className="flex items-center justify-between pt-4 border-t border-border mt-3 px-2">
-                <span className="text-sm text-muted-foreground">{t("settings.language")}</span>
-                <LanguageSwitcher variant="full" />
-              </div>
-              
+            </nav>
+
+            {/* Desktop CTA */}
+            <div className="hidden lg:flex items-center gap-2">
+              <ThemeToggle />
+              <LanguageSwitcher variant="text" />
               {user ? (
-                <div className="pt-4 space-y-2">
+                <>
+                  <Link href="/messages">
+                    <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl" aria-label={t("nav.messages")}>
+                      <MessageCircle className="h-5 w-5" />
+                    </Button>
+                  </Link>
+                  <NotificationCenter />
                   <UserProfileMenu />
-                </div>
+                </>
               ) : (
-                <div className="flex gap-3 pt-4">
-                  <Link to="/auth" className="flex-1" onClick={() => setMobileMenuOpen(false)}>
-                    <Button variant="outline" className="w-full h-12 text-base font-medium rounded-xl">
+                <>
+                  <Link href="/auth">
+                    <Button variant="ghost" size="default" className="font-medium">
                       {t("common.logIn")}
                     </Button>
                   </Link>
-                  <Link to="/auth?mode=signup" className="flex-1" onClick={() => setMobileMenuOpen(false)}>
-                    <Button variant="hero" className="w-full h-12 text-base font-medium rounded-xl">
+                  <Link href="/auth?mode=signup">
+                    <Button variant="hero" size="default" className="font-medium shadow-lg">
                       {t("common.getStarted")}
                     </Button>
                   </Link>
-                </div>
+                </>
               )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            {/* Mobile Menu Button - improved touch target */}
+            <div className="flex items-center gap-1 lg:hidden">
+              {user && (
+                <>
+                  <Link href="/messages">
+                    <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl" aria-label={t("nav.messages")}>
+                      <MessageCircle className="h-5 w-5" />
+                    </Button>
+                  </Link>
+                  <NotificationCenter />
+                </>
+              )}
+              <ThemeToggle />
+              <button
+                className="p-2.5 rounded-xl hover:bg-secondary active:bg-secondary/80 transition-colors touch-manipulation min-h-[44px] min-w-[44px] flex items-center justify-center"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2 }}
+              className="lg:hidden bg-background/98 backdrop-blur-xl border-b border-border fixed top-14 sm:top-16 left-0 right-0 z-40 max-h-[calc(100vh-3.5rem)] overflow-y-auto"
+            >
+              <div className="container mx-auto px-4 py-4 space-y-1 safe-area-inset-bottom">
+                {NAV_LINKS.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center px-4 py-3.5 rounded-xl text-base font-medium transition-all touch-manipulation min-h-[48px] ${pathname === link.href
+                      ? "text-primary bg-primary/10"
+                      : "text-muted-foreground hover:text-foreground active:bg-secondary"
+                      }`}
+                  >
+                    {t(link.labelKey)}
+                  </Link>
+                ))}
+
+                <div className="flex items-center justify-between pt-4 border-t border-border mt-3 px-2">
+                  <span className="text-sm text-muted-foreground">{t("settings.language")}</span>
+                  <LanguageSwitcher variant="full" />
+                </div>
+
+                {user ? (
+                  <div className="pt-4 space-y-2">
+                    <UserProfileMenu />
+                  </div>
+                ) : (
+                  <div className="flex gap-3 pt-4">
+                    <Link href="/auth" className="flex-1" onClick={() => setMobileMenuOpen(false)}>
+                      <Button variant="outline" className="w-full h-12 text-base font-medium rounded-xl">
+                        {t("common.logIn")}
+                      </Button>
+                    </Link>
+                    <Link href="/auth?mode=signup" className="flex-1" onClick={() => setMobileMenuOpen(false)}>
+                      <Button variant="hero" className="w-full h-12 text-base font-medium rounded-xl">
+                        {t("common.getStarted")}
+                      </Button>
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     </>
   );

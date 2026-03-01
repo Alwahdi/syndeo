@@ -46,7 +46,13 @@ export const ChatMediaGallery = ({ conversationId, isOpen, onClose }: ChatMediaG
         .not("file_url", "is", null)
         .order("created_at", { ascending: false });
       if (error) throw error;
-      setMediaItems(data || []);
+      setMediaItems((data || []).map((i: any) => ({
+        ...i,
+        file_url: i.file_url || '',
+        file_name: i.file_name || '',
+        file_type: i.file_type || '',
+        file_size: i.file_size || 0
+      })));
     } catch (error) {
       console.error("Error fetching media:", error);
     } finally {
@@ -101,7 +107,7 @@ export const ChatMediaGallery = ({ conversationId, isOpen, onClose }: ChatMediaG
             <ScrollArea className="h-[400px] mt-4">
               <TabsContent value="images" className="mt-0">
                 {loading ? (
-                  <div className="grid grid-cols-3 gap-2">{[1,2,3,4,5,6].map(i => <Skeleton key={i} className="aspect-square rounded-lg" />)}</div>
+                  <div className="grid grid-cols-3 gap-2">{[1, 2, 3, 4, 5, 6].map(i => <Skeleton key={i} className="aspect-square rounded-lg" />)}</div>
                 ) : images.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground"><Image className="h-12 w-12 mx-auto mb-2 opacity-50" /><p>{t("chat.noImages")}</p></div>
                 ) : (
@@ -117,7 +123,7 @@ export const ChatMediaGallery = ({ conversationId, isOpen, onClose }: ChatMediaG
 
               <TabsContent value="videos" className="mt-0 space-y-2">
                 {loading ? (
-                  <div className="space-y-2">{[1,2,3].map(i => <Skeleton key={i} className="h-32 rounded-lg" />)}</div>
+                  <div className="space-y-2">{[1, 2, 3].map(i => <Skeleton key={i} className="h-32 rounded-lg" />)}</div>
                 ) : videos.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground"><Video className="h-12 w-12 mx-auto mb-2 opacity-50" /><p>{t("chat.noVideos")}</p></div>
                 ) : (
@@ -136,7 +142,7 @@ export const ChatMediaGallery = ({ conversationId, isOpen, onClose }: ChatMediaG
 
               <TabsContent value="files" className="mt-0 space-y-2">
                 {loading ? (
-                  <div className="space-y-2">{[1,2,3].map(i => <Skeleton key={i} className="h-16 rounded-lg" />)}</div>
+                  <div className="space-y-2">{[1, 2, 3].map(i => <Skeleton key={i} className="h-16 rounded-lg" />)}</div>
                 ) : files.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground"><File className="h-12 w-12 mx-auto mb-2 opacity-50" /><p>{t("chat.noFiles")}</p></div>
                 ) : (

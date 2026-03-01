@@ -1,18 +1,19 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTranslation } from "react-i18next";
 import { useProfile } from "@/hooks/useProfile";
 import { supabase } from "@/integrations/supabase/client";
-import { 
-  LayoutDashboard, 
-  Search, 
-  User, 
-  MessageCircle, 
-  Users, 
-  Plus, 
+import {
+  LayoutDashboard,
+  Search,
+  User,
+  MessageCircle,
+  Users,
+  Plus,
   Briefcase,
-  Building2 
+  Building2
 } from "lucide-react";
 import { cn } from "@shift-connect/ui/lib/utils";
 import { motion } from "framer-motion";
@@ -32,7 +33,8 @@ const SHOW_NAV_ROUTES = [
 
 export const MobileBottomNav = () => {
   const { t } = useTranslation();
-  const location = useLocation();
+  const pathname = usePathname();
+  const router = useRouter();
   const { user, userRole, isOnboardingComplete } = useAuth();
   const [unreadMessageCount, setUnreadMessageCount] = useState(0);
   const { profileId } = useProfile();
@@ -79,8 +81,8 @@ export const MobileBottomNav = () => {
   }, [profileId, userRole]);
 
   // Only show for authenticated users on specific routes
-  const shouldShow = user && isOnboardingComplete && SHOW_NAV_ROUTES.some(route => 
-    location.pathname === route || location.pathname.startsWith(route + "/")
+  const shouldShow = user && isOnboardingComplete && SHOW_NAV_ROUTES.some(route =>
+    pathname === route || pathname.startsWith(route + "/")
   );
 
   if (!shouldShow) return null;
@@ -105,7 +107,7 @@ export const MobileBottomNav = () => {
   // Don't show quick action for admin users
   const showCenterAction = userRole === "professional" || userRole === "clinic";
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => pathname === path;
 
   return (
     <motion.nav
@@ -158,14 +160,14 @@ export const MobileBottomNav = () => {
           {/* Floating Action Button */}
           {showCenterAction && (
             <Link
-              to={userRole === "clinic" ? "/dashboard/clinic?action=create-shift" : "/shifts"}
+              href={userRole === "clinic" ? "/dashboard/clinic?action=create-shift" : "/shifts"}
               className={cn(
                 "absolute left-1/2 -translate-x-1/2 -top-5",
                 "w-14 h-14 rounded-2xl",
                 "flex items-center justify-center",
                 "shadow-lg active:scale-95 transition-transform",
                 "ring-4 ring-background",
-                userRole === "clinic" 
+                userRole === "clinic"
                   ? "bg-gradient-to-br from-accent to-accent/80 shadow-accent/25"
                   : "bg-gradient-to-br from-primary to-primary/80 shadow-primary/25"
               )}
@@ -195,7 +197,7 @@ interface NavItemProps {
 const NavItem = ({ path, icon: Icon, label, isActive, badge }: NavItemProps) => {
   return (
     <Link
-      to={path}
+      href={path}
       className={cn(
         "relative flex flex-col items-center justify-center gap-0.5",
         "min-w-[56px] min-h-[48px] px-3 py-2 rounded-xl",
@@ -206,14 +208,14 @@ const NavItem = ({ path, icon: Icon, label, isActive, badge }: NavItemProps) => 
       )}
     >
       <div className="relative">
-        <Icon 
+        <Icon
           className={cn(
             "h-5 w-5 transition-all",
             isActive && "stroke-[2.5px]"
-          )} 
+          )}
         />
         {badge !== undefined && badge > 0 && (
-          <motion.span 
+          <motion.span
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             className="absolute -top-1.5 -end-2 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold bg-destructive text-destructive-foreground rounded-full"

@@ -4,7 +4,7 @@ const PageSkeleton = () => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background gap-4">
       <img
-        src={syndecareLogo}
+        src={syndecareLogo.src}
         alt="SyndeoCare"
         width={48}
         height={48}

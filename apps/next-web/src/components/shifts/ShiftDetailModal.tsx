@@ -3,12 +3,12 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from "@shift-connect/ui/components/button";
 import { Badge } from "@shift-connect/ui/components/badge";
 import { Separator } from "@shift-connect/ui/components/separator";
-import { 
-  Calendar, 
-  Clock, 
-  DollarSign, 
-  MapPin, 
-  Building2, 
+import {
+  Calendar,
+  Clock,
+  DollarSign,
+  MapPin,
+  Building2,
   AlertCircle,
   CheckCircle2,
   Loader2,
@@ -16,7 +16,8 @@ import {
   FileText,
   ExternalLink
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
@@ -257,8 +258,8 @@ const ShiftDetailModal = ({
 
           {/* Clinic Info */}
           <Separator />
-          <Link 
-            to={`/clinic/${shift.clinic.id}`}
+          <Link
+            href={`/clinic/${shift.clinic.id}`}
             className="flex items-center gap-3 p-3 rounded-lg hover:bg-secondary/50 transition-colors group"
           >
             <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
@@ -284,7 +285,7 @@ const ShiftDetailModal = ({
 
           {/* Verification Warning */}
           {!isVerified && (
-            <div 
+            <div
               id="verification-warning"
               role="alert"
               className="bg-warning/10 border border-warning/20 rounded-lg p-4 flex items-start gap-3"
@@ -301,7 +302,7 @@ const ShiftDetailModal = ({
 
           {/* Conflict Warning */}
           {hasConflict && (
-            <div 
+            <div
               id="conflict-warning"
               role="alert"
               className="bg-destructive/10 border border-destructive/20 rounded-lg p-4 flex items-start gap-3"
@@ -318,9 +319,9 @@ const ShiftDetailModal = ({
 
           {/* Action Button */}
           <div className="flex gap-3 pt-2">
-            <Button 
-              variant="outline" 
-              className="flex-1 min-h-[48px]" 
+            <Button
+              variant="outline"
+              className="flex-1 min-h-[48px]"
               onClick={() => onOpenChange(false)}
             >
               {t("common.close")}

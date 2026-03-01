@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@shift-connect/ui/components/button";
 import { motion } from "framer-motion";
 import { AlertCircle, ArrowRight, Clock, FileText, User } from "lucide-react";
@@ -103,7 +103,7 @@ const OnboardingBanner = ({
       aria-live="polite"
     >
       <div className="flex items-center gap-4 flex-wrap">
-        <div 
+        <div
           className="w-11 h-11 rounded-xl flex items-center justify-center bg-current/10"
           aria-hidden="true"
         >
@@ -114,13 +114,13 @@ const OnboardingBanner = ({
           <p className="text-sm text-muted-foreground">{content.description}</p>
         </div>
         {content.action && content.link && (
-          <Button 
-            asChild 
-            size="default" 
+          <Button
+            asChild
+            size="default"
             variant="outline"
             className="min-h-[44px]"
           >
-            <Link to={content.link}>
+            <Link href={content.link}>
               {content.action}
               <ArrowRight className="w-4 h-4 ms-2 rtl-flip" aria-hidden="true" />
             </Link>

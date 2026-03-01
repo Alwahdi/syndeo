@@ -102,7 +102,10 @@ export const NotificationCenter = () => {
         return;
       }
 
-      setNotifications(data || []);
+      setNotifications((data || []).map((n: any) => ({
+        ...n,
+        is_read: !!n.is_read
+      })));
       setLoading(false);
     };
 
@@ -119,10 +122,13 @@ export const NotificationCenter = () => {
           table: "notifications",
           filter: `user_id=eq.${user.id}`,
         },
-        (payload) => {
-          const newNotif = payload.new as Notification;
+        (payload: any) => {
+          const newNotif = {
+            ...(payload.new as any),
+            is_read: !!(payload.new as any).is_read
+          } as Notification;
           setNotifications((prev) => [newNotif, ...prev]);
-          
+
           // Play sound or show browser notification
           if (Notification.permission === "granted") {
             new Notification(newNotif.title, {
@@ -157,7 +163,7 @@ export const NotificationCenter = () => {
 
   const markAllAsRead = async () => {
     if (!user) return;
-    
+
     await supabase
       .from("notifications")
       .update({ is_read: true })
@@ -174,7 +180,7 @@ export const NotificationCenter = () => {
 
   const clearAll = async () => {
     if (!user) return;
-    
+
     await supabase.from("notifications").delete().eq("user_id", user.id);
     setNotifications([]);
   };
@@ -182,9 +188,9 @@ export const NotificationCenter = () => {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button 
-          variant="ghost" 
-          size="icon" 
+        <Button
+          variant="ghost"
+          size="icon"
           className="relative h-10 w-10 rounded-xl"
           aria-label={t("notifications.title")}
         >
@@ -246,9 +252,8 @@ export const NotificationCenter = () => {
                 return (
                   <div
                     key={notif.id}
-                    className={`p-4 hover:bg-secondary/50 transition-colors relative group ${
-                      !notif.is_read ? "bg-primary/5" : ""
-                    }`}
+                    className={`p-4 hover:bg-secondary/50 transition-colors relative group ${!notif.is_read ? "bg-primary/5" : ""
+                      }`}
                   >
                     <div className="flex gap-3">
                       <div className={`shrink-0 ${iconColor}`}>
@@ -272,7 +277,7 @@ export const NotificationCenter = () => {
                         </p>
                       </div>
                     </div>
-                    
+
                     {/* Actions */}
                     <div className="absolute top-2 end-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
                       {!notif.is_read && (

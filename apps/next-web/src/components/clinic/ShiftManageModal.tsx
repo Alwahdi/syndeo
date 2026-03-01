@@ -4,10 +4,10 @@ import { Badge } from "@shift-connect/ui/components/badge";
 import { Button } from "@shift-connect/ui/components/button";
 import { Separator } from "@shift-connect/ui/components/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@shift-connect/ui/components/tabs";
-import { 
-  Calendar, 
-  Clock, 
-  DollarSign, 
+import {
+  Calendar,
+  Clock,
+  DollarSign,
   MapPin,
   Users,
   Loader2,
@@ -20,7 +20,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
 import ApplicantCard from "./ApplicantCard";
-import { notifyBookingAccepted, notifyBookingDeclined } from "@/lib/notifications";
+import { notifyBookingAccepted, notifyBookingDeclined } from "@/notifications";
 import InviteProfessionalsModal from "./InviteProfessionalsModal";
 
 interface Shift {
@@ -90,7 +90,7 @@ const ShiftManageModal = ({
       .select("id, professional_id, status, message, created_at")
       .eq("shift_id", shift.id)
       .order("created_at", { ascending: false });
-    
+
     if (data) {
       // Enrich with professional data
       const enriched = await Promise.all(
@@ -109,7 +109,7 @@ const ShiftManageModal = ({
 
   const fetchApplicants = async () => {
     if (!shift) return;
-    
+
     setIsLoading(true);
     try {
       const { data, error } = await supabase
@@ -149,7 +149,7 @@ const ShiftManageModal = ({
     try {
       // Find the applicant to get their user_id for notification
       const acceptedApplicant = applicants.find(a => a.id === bookingId);
-      
+
       // Accept this booking
       const { error: acceptError } = await supabase
         .from("bookings")
@@ -188,7 +188,7 @@ const ShiftManageModal = ({
           .select("user_id")
           .eq("id", acceptedApplicant.professional.id)
           .single();
-        
+
         if (profileData) {
           // Get clinic name for notification
           const { data: clinicData } = await supabase
@@ -213,7 +213,7 @@ const ShiftManageModal = ({
           .select("user_id")
           .eq("id", applicant.professional.id)
           .single();
-        
+
         if (profileData) {
           const { data: clinicData } = await supabase
             .from("clinics")
@@ -253,7 +253,7 @@ const ShiftManageModal = ({
     try {
       // Find the applicant to get their user_id for notification
       const declinedApplicant = applicants.find(a => a.id === bookingId);
-      
+
       const { error } = await supabase
         .from("bookings")
         .update({ status: "declined" })
@@ -268,7 +268,7 @@ const ShiftManageModal = ({
           .select("user_id")
           .eq("id", declinedApplicant.professional.id)
           .single();
-        
+
         if (profileData) {
           const { data: clinicData } = await supabase
             .from("clinics")
